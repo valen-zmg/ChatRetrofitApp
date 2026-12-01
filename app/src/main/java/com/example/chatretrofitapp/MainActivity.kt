@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MyApp() {
     val navController = rememberNavController()
-    // Un solo ViewModel compartido entre Login y Chat
+    //un solo ViewModel compartido
     val viewModel: ChatViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = "login") {
