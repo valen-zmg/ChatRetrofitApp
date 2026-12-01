@@ -38,7 +38,9 @@ class ChatViewModel : ViewModel() {
             error = null
             try {
                 val existente = api.getPersonas()
-                    .firstOrNull { it.nombre.trim().lowercase() == name }
+                    .firstOrNull {
+                        it.nombre.trim().lowercase() == name
+                    }
                 currentUser = existente ?: api.createPersona(PersonaRequest(name))
                 onSuccess()
             } catch (e: Exception) {
@@ -84,7 +86,9 @@ class ChatViewModel : ViewModel() {
 
     fun nombreDe(mensaje: MensajeDTO): String =
         mensaje.persona?.nombre
-            ?: personas.firstOrNull { it.id == mensaje.persona_id }?.nombre
+            ?: personas.firstOrNull {
+                it.id == mensaje.persona_id
+            }?.nombre
             ?: "Desconocido"
 
     fun esMio(mensaje: MensajeDTO): Boolean = mensaje.persona_id == currentUser?.id

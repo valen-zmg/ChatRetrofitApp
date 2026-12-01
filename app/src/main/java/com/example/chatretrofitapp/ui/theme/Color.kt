@@ -16,7 +16,6 @@ val BackgroundDark = Color(0xFF101414)
 val SurfaceLight = Color(0xFFFFFFFF)
 val SurfaceDark = Color(0xFF1B2020)
 
-// Burbujas de chat
 val BubbleMineLight = Color(0xFFB2DFDB)
 val BubbleMineDark = Color(0xFF004D40)
 val BubbleOtherLight = Color(0xFFE0E0E0)
