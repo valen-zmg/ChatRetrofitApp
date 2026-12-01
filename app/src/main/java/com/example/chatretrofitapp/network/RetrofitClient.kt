@@ -6,8 +6,11 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    // TODO: pegar la URL de ngrok al final (con https:// y terminando en /api/)
-    var API_URL = "https://TU-URL.ngrok-free.dev/api/"
+    //URL de ngrok
+    //var API_URL = "https://sporty-ardella-seldom.ngrok-free.dev/api/"
+    var API_URL = "http://127.0.0.1:8000/api/"
+    //var API_URL = "http://10.0.2.2:8000/api/api/bandas"
+    //var API_URL = "http://10.0.2.2:8000/api/"
 
     private val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
 
