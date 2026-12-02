@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.chatretrofitapp.data.MensajeDTO
 import com.example.chatretrofitapp.viewmodel.ChatViewModel
@@ -37,7 +38,7 @@ fun ChatScreen(
             TopAppBar(
                 title = { Text("Chat - ${viewModel.currentUser?.nombre ?: ""}") },
                 actions = {
-                    // Botón para recuperar mensajes (GET)
+                    // Boton para recuperar mensajes (GET)
                     IconButton(onClick = { viewModel.loadMensajes() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Recargar")
                     }
@@ -51,7 +52,7 @@ fun ChatScreen(
             )
         },
         bottomBar = {
-            // Entrada de texto y botón de enviar (POST)
+            //Entrada de texto y boton de enviar (POST)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -63,14 +64,18 @@ fun ChatScreen(
                     onValueChange = { texto = it },
                     label = { Text("Texto") },
                     modifier = Modifier.weight(1f)
-                )
+                )   //676767676767676767676767676767676767676767
                 Spacer(Modifier.width(8.dp))
                 Button(
                     onClick = {
                         viewModel.sendMensaje(texto)
                         texto = ""
                     },
-                    enabled = !viewModel.sending && texto.isNotBlank()
+                    enabled = !viewModel.sending && texto.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF2196F3),
+                        contentColor = Color.White
+                    )
                 ) {
                     Text("Enviar")
                 }
@@ -108,10 +113,17 @@ fun MensajeCard(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (esMio) Arrangement.End else Arrangement.Start
     ) {
-        Card(modifier = Modifier.widthIn(max = 280.dp)) {
+        Card(modifier = Modifier.widthIn(max = 280.dp),     //Aca agregue lo del cambio de color si son tus chats o neh
+            colors = CardDefaults.cardColors(containerColor = if (esMio) Color(0xFF2196F3) else Color(0xFFE0E0E0))
+        ) {
             Column(modifier = Modifier.padding(12.dp)) {
-                Text(nombre, style = MaterialTheme.typography.titleMedium)
-                Text(mensaje.mensaje)
+                Text(nombre,
+                    color = if (esMio) Color.White else Color.DarkGray,
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(mensaje.mensaje,
+                    color = if (esMio) Color.White else Color.DarkGray
+                )
             }
         }
     }
