@@ -9,7 +9,7 @@ import com.example.chatretrofitapp.data.*
 import com.example.chatretrofitapp.network.RetrofitClient
 import kotlinx.coroutines.launch
 
-class ChatViewModel : ViewModel() {
+class   ChatViewModel : ViewModel() {
     private val api = RetrofitClient.api
 
     var currentUser by mutableStateOf<PersonaDTO?>(null)

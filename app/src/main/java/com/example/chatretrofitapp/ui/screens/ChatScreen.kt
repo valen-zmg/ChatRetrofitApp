@@ -81,8 +81,7 @@ fun ChatScreen(
                 }
             }
         }
-    ) { padding ->
-        Box(modifier = Modifier.padding(padding)) {
+    ) { padding -> Box(modifier = Modifier.padding(padding)) {
             if (viewModel.loading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
